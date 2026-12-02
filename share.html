@@ -136,7 +136,7 @@
   <div class="cta" id="cta" style="display:none">
     <div class="wrapin">
       <a class="main" id="openApp" href="#">アプリで続きを見る</a>
-      <div class="store">アプリが無い方は <a href="https://apps.apple.com/app/id6760792510">App Storeへ</a></div>
+      <div class="store">アプリが無い方は <a id="storeLink" href="https://apps.apple.com/app/id6760792510">App Storeへ</a></div>
       <div class="tag">言葉が違っても、世界中の人と友達になれる</div>
       <div class="lineNote" id="lineNote">うまく開けない時は、右上の「…」から「外部ブラウザで開く」を選んでください。</div>
     </div>
@@ -152,6 +152,16 @@
   var content=document.getElementById("content");
   var id=(new URLSearchParams(location.search).get("id")||"").trim();
   if(!id){ content.innerHTML='<div class="state">リンクが正しくありません。</div>'; return; }
+  // 【2026-12-02】外への共有を測る: 開いた・アプリを開くを押した・ストアへ行った、の回数だけをサーバーに送る(名前・本文・IP は送らない)。
+  var LOG="https://asia-northeast1-shotlingua-12.cloudfunctions.net/shareOpen";
+  function logEv(ev){
+    try{
+      var u=LOG+"?id="+encodeURIComponent(id)+"&ev="+ev+"&lang="+encodeURIComponent((navigator.language||"").slice(0,8));
+      if(navigator.sendBeacon && navigator.sendBeacon(u)) return;
+      fetch(u,{method:"GET",mode:"cors",keepalive:true}).catch(function(){});
+    }catch(e){}
+  }
+  logEv("open");
 
   fetch("https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents/shares/"+encodeURIComponent(id)+"?key="+API_KEY)
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
@@ -274,9 +284,11 @@
     var ua=navigator.userAgent||"", inApp=/Instagram|FBAN|FBAV|Line\//i.test(ua);
     if(inApp) document.getElementById("lineNote").style.display="block";
     var open=document.getElementById("openApp");
+    var sl=document.getElementById("storeLink"); if(sl) sl.addEventListener("click",function(){ logEv("store_tap"); });
     open.addEventListener("click",function(e){ e.preventDefault();
+      logEv("app_tap");
       var start=Date.now();
-      var t=setTimeout(function(){ if(Date.now()-start<1600) location.href=STORE; },1200);
+      var t=setTimeout(function(){ if(Date.now()-start<1600){ logEv("store_fallback"); location.href=STORE; } },1200);
       window.location.href=appURL;
       window.addEventListener("pagehide",function(){ clearTimeout(t); });
     });
