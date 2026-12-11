@@ -219,7 +219,7 @@
   function render(d){ if(d.type==="post"){ renderPost(d); } else { renderRoom(d); } }
 
   function renderRoom(d){
-    var msgs=d.messages||[], people=d.peopleCount||0, total=d.totalComments||0;
+    var msgs=Array.isArray(d.messages)?d.messages:[], people=Number(d.peopleCount)||0, total=Number(d.totalComments)||0;
     var replies=Math.max(0, msgs.length-1);       // OP を除いた表示コメント数
     var remaining=Math.max(0, total - replies);
     var hot = total>=5;
@@ -245,8 +245,9 @@
 
   function renderPost(d){
     // みんなの投稿は公開コンテンツ → モザイク(ブラー途切れ)なしで丸ごと見せる。
-    var rc=d.reactionCount||0, reactions=d.reactions||[], comments=d.comments||[];
-    var cc=d.commentCount||0;
+    // 【12/12 夜 S-199】数の欄は必ず数にする(文字のまま HTML に入ると、公式のドメインでスクリプトが動いた)。
+    var rc=Number(d.reactionCount)||0, reactions=Array.isArray(d.reactions)?d.reactions:[], comments=Array.isArray(d.comments)?d.comments:[];
+    var cc=Number(d.commentCount)||0;
     // 旗は投稿した人の国(無ければ出さない)。言語から決めると英語の人が全員 🇺🇸 になっていた。
     var flag=countryFlag(d.authorCountry);
 
@@ -266,7 +267,7 @@
     // 写真は URL を読まず、枚数だけ伝えて「アプリで見る」へ(写真の URL をページに載せない)。
     var nimg=d.imageCount||((d.imageURLs&&d.imageURLs.length)?d.imageURLs.length:(d.imageURL?1:0));
     var img = nimg ? '<div class="plock">📷 写真'+(nimg>1?' '+nimg+'枚':'')+'は アプリで見られます</div>' : '';
-    var rx=reactions.length?'<div class="rx">'+reactions.map(function(r){return '<span class="p">'+esc(r.emoji)+' '+(r.count||0)+'</span>';}).join('')+'</div>':'';
+    var rx=reactions.length?'<div class="rx">'+reactions.map(function(r){return '<span class="p">'+esc(r.emoji)+' '+(Number(r.count)||0)+'</span>';}).join('')+'</div>':'';
 
     var cbody='';
     if(cc>0){
