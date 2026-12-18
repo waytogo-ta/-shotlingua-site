@@ -264,6 +264,23 @@
   var W = DEMO[lang] || DEMO.en;
   var $ = function (elId) { return document.getElementById(elId); };
 
+  // 【2026-12-19 うた「徹底的にデータ取りたい」】招待のページを測る: 開いた・アプリで開く・App Store・コピー、の種類と回数だけをサーバーに送る
+  //  (名前・本文は送らない)。App Store の「参照元アプリ」のうち、招待から来た分を分けるため。受け口 = Cloud Functions inviteOpen。
+  var INV_LOG = "https://asia-northeast1-shotlingua-12.cloudfunctions.net/inviteOpen";
+  function logEv(ev) {
+    if (!/^[A-Za-z0-9]{20,40}$/.test(id)) return;
+    try {
+      var q = "?id=" + encodeURIComponent(id) + "&ev=" + ev + "&lang=" + encodeURIComponent((navigator.language || "").slice(0, 8))
+        + "&source=" + encodeURIComponent((params.get("source") || "").slice(0, 40)) + "&channel=" + encodeURIComponent((params.get("channel") || "").slice(0, 40))
+        + "&host=" + encodeURIComponent(location.host) + (params.get("invite_code") ? "&g=1" : "");
+      if (navigator.sendBeacon && navigator.sendBeacon(INV_LOG + q)) return;
+      fetch(INV_LOG + q, { method: "GET", mode: "cors", keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+  logEv("open");
+  ["store", "store2"].forEach(function (k) { var el = $(k); if (el) el.addEventListener("click", function () { logEv("store_tap"); }); });
+  if ($("codePill")) $("codePill").addEventListener("click", function () { logEv("id_copy"); });
+
   var H = HERO[lang] || HERO.en, S = SEC[lang] || SEC.en;
   // 見出しの「ShotL」は紫、「ingua」は白(user 9/15 19:05)
   $("title").innerHTML = esc(H.t).replace("ShotLingua", '<em class="brand">Shot</em>Lingua');
@@ -342,11 +359,11 @@
   // コードがある時は自動遷移しない(コピーする前にページを離れさせない)。
   if (isIOS && !inApp && id && !validCode && !isGroup) setTimeout(tryOpenApp, 350);
   function tryOpenApp(e) {
-    if (e) e.preventDefault();
+    if (e) { e.preventDefault(); logEv("app_tap"); }
     // アプリが無ければ App Store に飛ぶので、その前に(タップの直後に)グループのコードをコピーしておく。
     if (isGroup) copyText(gcode, function () {});
     var start = Date.now();
-    var t = setTimeout(function () { if (Date.now() - start < 1600) location.href = storeURL; }, 1200);
+    var t = setTimeout(function () { if (Date.now() - start < 1600) { logEv("store_fallback"); location.href = storeURL; } }, 1200);
     window.location.href = appURL;
     window.addEventListener("pagehide", function () { clearTimeout(t); });
   }
