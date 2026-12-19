@@ -145,7 +145,8 @@
 <script>
 (function(){
   var API_KEY="AIzaSyAodG25aOXTOfwsn0X1RsgHliJ7u0TOhBo", PROJECT="shotlingua-12";
-  var STORE="https://apps.apple.com/app/id6760792510";
+  // 【うた 12/19 23:4x】App Store Connect で「外の共有リンクから来た人」を、アプリの中からストアを開いた人(ct=inapp_*)と分ける印。どのアプリの中で開いたかも付ける。
+  var STORE="https://apps.apple.com/app/id6760792510?mt=8&ct=sharelink_"+(function(){var u=navigator.userAgent||"";return /Line\//i.test(u)?"line":/Instagram/i.test(u)?"instagram":/KAKAOTALK/i.test(u)?"kakao":/WhatsApp/i.test(u)?"whatsapp":/FBAN|FBAV/i.test(u)?"facebook":/Twitter/i.test(u)?"x":/TikTok|musical_ly/i.test(u)?"tiktok":/Discord/i.test(u)?"discord":/CriOS|Chrome/i.test(u)?"chrome":/Safari/i.test(u)?"safari":"other";})();
   var PALETTE=["#F0A6B6","#8CC5E8","#C3B4F0","#F5D08A","#9BDCC6"];
   var FLAGS={ja:"🇯🇵",ko:"🇰🇷",en:"🇺🇸",zh:"🇨🇳"};
   var PERSON='<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg>';
@@ -284,7 +285,7 @@
     var ua=navigator.userAgent||"", inApp=/Instagram|FBAN|FBAV|Line\//i.test(ua);
     if(inApp) document.getElementById("lineNote").style.display="block";
     var open=document.getElementById("openApp");
-    var sl=document.getElementById("storeLink"); if(sl) sl.addEventListener("click",function(){ logEv("store_tap"); });
+    var sl=document.getElementById("storeLink"); if(sl) sl.setAttribute("href",STORE); if(sl) sl.addEventListener("click",function(){ logEv("store_tap"); });
     open.addEventListener("click",function(e){ e.preventDefault();
       logEv("app_tap");
       var start=Date.now();

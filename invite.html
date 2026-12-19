@@ -349,7 +349,9 @@
   if (id && !params.get("inviter_user_id")) addParam("inviter_user_id", id);
   if (!params.get("source")) addParam("source", "friend_invite");
   var appURL = fwd.length ? ("shotlingua://add?" + fwd.join("&")) : "shotlingua://";
-  var storeURL = "https://apps.apple.com/app/id6760792510";
+  // 【うた 12/19 23:4x】App Store Connect で「友達の招待リンクから来た人」を、アプリの中からストアを開いた人(ct=inapp_*)と分ける印。
+  var storeURL = "https://apps.apple.com/app/id6760792510?mt=8&ct=invitelink_" + (function(){var u=navigator.userAgent||"";return /Line\//i.test(u)?"line":/Instagram/i.test(u)?"instagram":/KAKAOTALK/i.test(u)?"kakao":/WhatsApp/i.test(u)?"whatsapp":/FBAN|FBAV/i.test(u)?"facebook":/Twitter/i.test(u)?"x":/TikTok|musical_ly/i.test(u)?"tiktok":/Discord/i.test(u)?"discord":/CriOS|Chrome/i.test(u)?"chrome":/Safari/i.test(u)?"safari":"other";})();
+  ["store", "store2"].forEach(function (k) { var a = document.getElementById(k); if (a) a.setAttribute("href", storeURL); });
   $("openApp").setAttribute("href", appURL);
   var ua = navigator.userAgent || "";
   var inApp = /Instagram|FBAN|FBAV|Line\//i.test(ua);
