@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="robots" content="noindex" />
+<title>ShotLingua</title>
+<meta property="og:title" content="ShotLingua" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="ShotLingua" />
+<meta property="og:image" content="https://shotlingua.app/og-share-poyo.png" />
+<script>
+/* Instagram のプロフィールのリンク: 開いた回数を 1 件数えて、すぐ App Store へ送る(2026-12-25)。
+   使い方: https://shotlingua.app/go?src=ig_kr / ?src=ig_jp(試す時は &test=1)。
+   IP・端末の番号・名前は送らない。数えられなくても、ストアへは必ず進む。 */
+(function(){
+  var CT={ig_kr:"instagram_korean",ig_jp:"instagram_japanese"};
+  var q=new URLSearchParams(location.search), src=q.get("src")||"", test=q.get("test")==="1";
+  var known=Object.prototype.hasOwnProperty.call(CT,src);
+  var STORE="https://apps.apple.com/app/id6760792510"+(known?"?pt=128672959&ct="+CT[src]+"&mt=8":"");
+  window.SL_STORE=STORE;
+  window.slLog=function(ev){
+    if(!known) return;
+    try{
+      var first="0", tz="";
+      if(ev==="open"){ try{ if(!localStorage.getItem("sl_go_seen")){ first="1"; localStorage.setItem("sl_go_seen","1"); } }catch(e){} }
+      try{ tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""; }catch(e){}
+      var u="https://asia-northeast1-shotlingua-12.cloudfunctions.net/goOpen?src="+src+"&ev="+ev+"&first="+first+(test?"&test=1":"")
+        +"&tz="+encodeURIComponent(tz)+"&lang="+encodeURIComponent((navigator.language||"").slice(0,8));
+      if(navigator.sendBeacon && navigator.sendBeacon(u)) return;
+      fetch(u,{method:"GET",mode:"cors",keepalive:true}).catch(function(){});
+    }catch(e){}
+  };
+  window.slLog("open");
+  location.replace(STORE);
+})();
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:#0B0E2A;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Apple SD Gothic Neo",sans-serif;text-align:center;padding:24px;box-sizing:border-box}
+  img{width:88px;height:88px;border-radius:20px}
+  a{display:inline-block;padding:15px 28px;border-radius:999px;background:#7FE3CC;color:#100F35;font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+  <img src="/appicon-poyo.png" alt="ShotLingua" />
+  <a id="s" href="https://apps.apple.com/app/id6760792510">App Store</a>
+  <script>
+    (function(){ var a=document.getElementById("s"); a.href=window.SL_STORE||a.href; a.addEventListener("click",function(){ window.slLog&&window.slLog("store_tap"); }); })();
+  </script>
+</body>
+</html>
