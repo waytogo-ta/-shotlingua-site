@@ -10,11 +10,11 @@
 <meta property="og:site_name" content="ShotLingua" />
 <meta property="og:image" content="https://shotlingua.app/og-share-poyo.png" />
 <script>
-/* Instagram のプロフィールのリンク: 開いた回数を 1 件数えて、すぐ App Store へ送る(2026-12-25)。
-   使い方: https://shotlingua.app/go?src=ig_kr / ?src=ig_jp(試す時は &test=1)。
+/* Instagram・Threads のプロフィールのリンク: 開いた回数を 1 件数えて、すぐ App Store へ送る(2026-12-25)。
+   使い方: https://shotlingua.app/go?src=ig_kr / ?src=ig_jp・Threads は ?src=th_kr / ?src=th_jp(試す時は &test=1)。
    IP・端末の番号・名前は送らない。数えられなくても、ストアへは必ず進む。 */
 (function(){
-  var CT={ig_kr:"instagram_korean",ig_jp:"instagram_japanese"};
+  var CT={ig_kr:"instagram_korean",ig_jp:"instagram_japanese",th_kr:"threads_korean",th_jp:"threads_japanese"};
   var q=new URLSearchParams(location.search), src=q.get("src")||"", test=q.get("test")==="1";
   var known=Object.prototype.hasOwnProperty.call(CT,src);
   var STORE="https://apps.apple.com/app/id6760792510"+(known?"?pt=128672959&ct="+CT[src]+"&mt=8":"");
