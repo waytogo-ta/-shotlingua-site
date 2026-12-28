@@ -18,9 +18,23 @@ const VIEW = "https://asia-northeast1-shotlingua-12.cloudfunctions.net/shareView
 const ORIGIN = "https://waytogo-ta.github.io/-shotlingua-site";
 
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const id = (url.searchParams.get("id") || "").trim();
+
+    // カードの絵(og:image)。作るのに 1〜3 秒かかるので、ここで 10 分ためておく(SNS は数秒しか待たない)。
+    if (/^[A-Za-z0-9_-]{10,40}$/.test(id) && url.searchParams.get("card")) {
+      const key = new Request(`https://shotlingua.app/share.html?id=${id}&card=1`);
+      const hit = await caches.default.match(key);
+      if (hit) return hit;
+      const r = await fetch(`${VIEW}?id=${id}&kind=card`);
+      const type = r.headers.get("content-type") || "";
+      if (!r.ok || !type.startsWith("image/")) return Response.redirect("https://shotlingua.app/og-share-poyo.png", 302);
+      const made = type === "image/png" && r.url.startsWith(VIEW); // 決まった絵に回された時はためない
+      const res = new Response(r.body, { headers: { "Content-Type": type, "Cache-Control": made ? "public, max-age=600" : "no-store" } });
+      if (made) ctx.waitUntil(caches.default.put(key, res.clone()));
+      return res;
+    }
 
     // 静的ページを origin から取得。
     const originResp = await fetch(ORIGIN + url.pathname + url.search, {
@@ -60,7 +74,7 @@ export default {
           //  4 秒で返らない・止めてある時は、今まで通り元の文と決まった絵。
           try {
             const v = await fetch(`${VIEW}?id=${encodeURIComponent(id)}&lang=auto`, { signal: AbortSignal.timeout(4000) });
-            if (v.ok) { const j = await v.json(); if (j && j.ok) { text = j.text || text; image = `${VIEW}?id=${encodeURIComponent(id)}&kind=card`; card = true; } }
+            if (v.ok) { const j = await v.json(); if (j && j.ok) { text = j.text || text; image = `https://shotlingua.app/share.html?id=${encodeURIComponent(id)}&card=1`; card = true; } }
           } catch (_) {}
           title = text ? clip(text, 42) : (name ? name + " · ShotLingua" : "ShotLingua");
           desc = name ? name + " · ShotLingua" : desc;

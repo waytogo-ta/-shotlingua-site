@@ -142,7 +142,7 @@ nav>*{pointer-events:auto}
     .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){doc=unwrap({mapValue:{fields:d.fields}});render()})
     .catch(function(){content.innerHTML='<div class="state"></div>';content.firstChild.textContent=t.none});
   // 顔(18 歳以上の人だけ)と訳した文。来なくても上の表示はそのまま。
-  fetch(FN+"shareView?id="+encodeURIComponent(id)+"&lang="+encodeURIComponent(L)).then(function(r){return r.ok?r.json():null}).then(function(j){extra=j;if(doc)render()}).catch(function(){});
+  fetch(FN+"shareView?id="+encodeURIComponent(id)+"&lang="+encodeURIComponent(L)).then(function(r){return r.ok?r.json():null}).then(function(j){extra=j;var u=j&&j.face;if(u){j.face=null;var im=new Image();im.onload=function(){j.face=u;var f=$("face");if(f)f.src=u};im.src=u}if(doc)render()}).catch(function(){});
   var showOrig=false;
   function render(){
     if(!doc)return;
