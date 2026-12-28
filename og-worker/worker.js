@@ -14,6 +14,7 @@
 const FIREBASE_KEY = "AIzaSyAodG25aOXTOfwsn0X1RsgHliJ7u0TOhBo"; // web APIキー(公開情報)
 const PROJECT = "shotlingua-12";
 // ループ回避のため origin は GitHub Pages を直接叩く(shotlingua.app ではなく)。
+const VIEW = "https://asia-northeast1-shotlingua-12.cloudfunctions.net/shareView";
 const ORIGIN = "https://waytogo-ta.github.io/-shotlingua-site";
 
 export default {
@@ -34,6 +35,7 @@ export default {
     // スナップショットから見出し・説明・画像を作る。失敗時は既定文言＋静的バナー。
     let title = "ShotLingua で話題";
     let desc = "匿名で相談・交流できるアプリ ShotLingua。続きはアプリで読めます。";
+    let card = false; // shareView のカード(1200x630 と決まっている)
     let image = ""; // 動的プレビュー画像(ルームのカバー / 投稿の写真)。空なら静的バナーのまま。
     try {
       const r = await fetch(
@@ -52,9 +54,16 @@ export default {
           if (f.roomImageURL && f.roomImageURL.stringValue) image = f.roomImageURL.stringValue;
         } else if (type === "post") {
           const author = (f.authorLabel && f.authorLabel.stringValue) || "";
-          const text = (f.text && f.text.stringValue) || "";
-          title = text ? clip(text, 42) : (author ? author + " の投稿" : "みんなの投稿");
-          desc = author ? author + " · ShotLingua" : desc;
+          const name = (f.authorName && f.authorName.stringValue) || author;
+          let text = (f.text && f.text.stringValue) || "";
+          // 【2026-12-28 うた】アプリの投稿と同じ見た目のカード(顔は 18 歳以上だけ・送った人の言葉に訳した文)。shareView が作る。
+          //  4 秒で返らない・止めてある時は、今まで通り元の文と決まった絵。
+          try {
+            const v = await fetch(`${VIEW}?id=${encodeURIComponent(id)}&lang=auto`, { signal: AbortSignal.timeout(4000) });
+            if (v.ok) { const j = await v.json(); if (j && j.ok) { text = j.text || text; image = `${VIEW}?id=${encodeURIComponent(id)}&kind=card`; card = true; } }
+          } catch (_) {}
+          title = text ? clip(text, 42) : (name ? name + " · ShotLingua" : "ShotLingua");
+          desc = name ? name + " · ShotLingua" : desc;
           // 【2026-11-23 うた】投稿の写真はプレビュー(LINE 等)に出さない。静的バナーのまま。
         }
       }
@@ -66,10 +75,12 @@ export default {
       .on('meta[property="og:title"]',        { element(e){ e.setAttribute("content", title); } })
       .on('meta[property="og:description"]',  { element(e){ e.setAttribute("content", desc); } })
       .on('meta[name="twitter:title"]',       { element(e){ e.setAttribute("content", title); } })
+      .on('meta[name="twitter:description"]', { element(e){ e.setAttribute("content", desc); } })
+      .on('meta[property="og:url"]',          { element(e){ e.setAttribute("content", "https://shotlingua.app/share.html?id=" + encodeURIComponent(id)); } })
       .on('meta[property="og:image"]',        { element(e){ if (image) e.setAttribute("content", image); } })
       .on('meta[name="twitter:image"]',       { element(e){ if (image) e.setAttribute("content", image); } })
-      .on('meta[property="og:image:width"]',  { element(e){ if (image) e.remove(); } })
-      .on('meta[property="og:image:height"]', { element(e){ if (image) e.remove(); } })
+      .on('meta[property="og:image:width"]',  { element(e){ if (image && !card) e.remove(); } })
+      .on('meta[property="og:image:height"]', { element(e){ if (image && !card) e.remove(); } })
       .on('title', { element(e){ e.setInnerContent(title + " · ShotLingua"); } })
       .transform(originResp);
     // ⚠ id ごとに中身が変わる動的HTML。エッジにキャッシュさせない

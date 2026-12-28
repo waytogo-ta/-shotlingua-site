@@ -1,298 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>ShotLingua の話題</title>
-
-<meta property="og:title" content="ShotLingua で話題の相談 👀" />
-<meta property="og:description" content="匿名で相談・交流できるアプリ ShotLingua。続きはアプリで読めます。" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>ShotLingua</title>
+<meta name="description" content="言葉が違っても、世界中の人と友達になれる ShotLingua" />
+<meta property="og:title" content="ShotLingua の投稿" />
+<meta property="og:description" content="言葉が違っても、世界中の人と友達になれる" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="ShotLingua" />
 <meta property="og:image" content="https://shotlingua.app/og-share-poyo.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:url" content="https://shotlingua.app/share.html" />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ShotLingua の投稿" />
+<meta name="twitter:description" content="言葉が違っても、世界中の人と友達になれる" />
 <meta name="twitter:image" content="https://shotlingua.app/og-share-poyo.png" />
-<meta name="apple-itunes-app" content="app-id=6760792510" />
-
+<meta name="theme-color" content="#0D1436" />
+<meta name="robots" content="noindex" />
+<link rel="icon" href="appicon-poyo.png" />
 <style>
-  /* 【2026-10-21】アプリの夜空の見た目に合わせる(白い昔の UI をやめる)。主ボタンはミント+紺の字。 */
-  :root{
-    --purple:#7FE3CC; --purple-d:#5FCFB6; --purple-soft:rgba(127,227,204,.16);
-    --ink:#EDEAF6; --head:#FFFFFF; --sub:rgba(255,255,255,.62); --faint:rgba(255,255,255,.42);
-    --line:rgba(255,255,255,.10); --chip:rgba(255,255,255,.18); --bg:#0B0E2A;
-    --scrim:linear-gradient(to top, rgba(10,8,20,.62), rgba(10,8,20,0) 62%);
-    --cta-shadow:0 8px 24px rgba(127,227,204,.30);
-    --pill-shadow:0 4px 14px rgba(0,0,0,.35);
-    --card:#1A1C4A; --fade:#0B0E2A; --mintink:#100F35; --lav:#B8A9FF;
-  }
-  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-  html,body{ margin:0; padding:0; }
-  body{ font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
-    background:linear-gradient(180deg,#0B0E2A 0%,#151A45 60%,#1A1C4A 100%) fixed; color:var(--ink); min-height:100vh; }
-  body::before{ content:""; position:fixed; inset:0; pointer-events:none; opacity:.55;
-    background-image:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 9%,#fff,transparent),
-      radial-gradient(1.5px 1.5px at 40% 32%,#cfc6ff,transparent),radial-gradient(1px 1px at 88% 44%,#fff,transparent),
-      radial-gradient(1px 1px at 22% 66%,#fff,transparent),radial-gradient(1.5px 1.5px at 64% 78%,#cfc6ff,transparent),
-      radial-gradient(1px 1px at 8% 90%,#fff,transparent),radial-gradient(1px 1px at 92% 86%,#fff,transparent); }
-  .wrap{ position:relative; }
-  .wrap{ width:100%; max-width:430px; margin:0 auto; padding-bottom:150px; }
-
-  /* header 44px */
-  .hd{ height:44px; display:flex; align-items:center; gap:8px; padding:0 16px; }
-  .hd img{ width:28px; height:28px; border-radius:24%; }
-  .hd b{ font-size:15px; color:var(--head); }
-  .hd .dom{ margin-left:auto; font-size:12px; color:var(--sub); }
-
-  /* cover (room) */
-  .cover{ position:relative; height:168px; width:100%; overflow:hidden;
-    background:linear-gradient(135deg,#CFC6F0,#A9B8E8 60%,#9ED8D3); background-size:cover; background-position:center; }
-  .cover::after{ content:""; position:absolute; inset:0; background:var(--scrim); }
-  .cover .meta{ position:absolute; left:16px; bottom:14px; z-index:2; display:flex; flex-direction:column; gap:7px; }
-  .chiprow{ display:flex; gap:6px; align-items:center; }
-  .rchip{ background:rgba(255,255,255,.94); color:#14121C; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; }
-  .hot{ background:var(--purple); color:var(--mintink); font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; }
-  .ctitle{ font-size:20px; font-weight:800; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,.35); }
-
-  /* 賑わい行 */
-  .buzz{ display:flex; align-items:center; gap:10px; }
-  .avstack{ display:flex; }
-  .avstack .d{ width:26px; height:26px; border-radius:50%; margin-left:-9px; border:2px solid var(--bg); }
-  .avstack .d:first-child{ margin-left:0; }
-  .plus{ width:26px; height:26px; border-radius:50%; margin-left:-9px; border:2px solid var(--bg);
-    background:#2A2F6A; color:var(--purple); font-size:9px; font-weight:800; display:flex; align-items:center; justify-content:center; }
-  .buzz .t{ font-size:13px; font-weight:700; color:var(--ink); }
-
-  /* messages */
-  .msgs{ padding:2px 16px 0; }
-  .msg{ display:flex; gap:11px; padding:9px 0; }
-  .av{ flex:0 0 32px; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    color:#fff; font-size:13px; font-weight:800; }
-  .msg .bd{ flex:1; min-width:0; }
-  .nm{ display:flex; align-items:center; gap:6px; margin-bottom:3px; flex-wrap:wrap; }
-  .nm .n{ font-size:13px; font-weight:700; color:var(--head); }
-  .nm .op{ font-size:10px; font-weight:800; color:var(--purple); background:var(--purple-soft); padding:1px 6px; border-radius:5px; }
-  .nm .tm{ font-size:11px; color:var(--sub); }
-  .tx{ font-size:15px; line-height:1.55; color:var(--ink); white-space:pre-wrap; word-break:break-word; text-wrap:pretty; }
-  .media{ margin-top:6px; font-size:12px; color:var(--sub); }
-  .plock{ margin:14px 16px 0; padding:34px 16px; border-radius:16px; text-align:center; font-size:14px; font-weight:700;
-          color:var(--sub); background:rgba(255,255,255,0.06); border:1px dashed rgba(255,255,255,0.18); }
-
-  /* post */
-  .pauthor{ display:flex; align-items:center; gap:11px; padding:0 16px; }
-  .pauthor .av40{ width:60px; height:60px; border-radius:50%; background:#2A2F6A; display:flex; align-items:center; justify-content:center;
-    overflow:hidden; flex:0 0 60px; box-shadow:0 0 0 2.5px var(--purple), 0 6px 18px rgba(127,227,204,.25); }
-  .pauthor .av40 img{ width:100%; height:100%; object-fit:cover; display:block; }
-  .pauthor .av40 svg{ width:30px; height:30px; fill:#8F86C9; }
-  .pname{ font-size:18px; font-weight:800; color:var(--head); }
-  .puser{ font-size:13px; color:var(--sub); margin-top:1px; }
-  .pmeta{ font-size:12px; color:var(--sub); display:flex; align-items:center; gap:6px; margin-top:1px; }
-  .langbadge{ background:var(--purple-soft); color:var(--purple); font-size:11px; font-weight:800; padding:1px 7px; border-radius:5px; }
-  .ptext{ font-size:16px; line-height:1.6; color:var(--ink); padding:12px 16px 0; white-space:pre-wrap; word-break:break-word; }
-  .pimg{ width:calc(100% - 32px); aspect-ratio:4/5; max-height:520px; object-fit:cover; border-radius:18px; margin:12px 16px 0; display:block;
-    box-shadow:0 10px 30px rgba(0,0,0,.35); }
-  .pimgs{ display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding:12px 16px 0; -webkit-overflow-scrolling:touch; }
-  .pimgs img{ flex:0 0 82%; aspect-ratio:4/5; object-fit:cover; border-radius:18px; scroll-snap-align:start; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-  .pimgs::-webkit-scrollbar{ display:none; }
-  .rx{ display:flex; gap:8px; padding:12px 16px 0; flex-wrap:wrap; }
-  .rx .p{ border:1px solid var(--chip); background:rgba(255,255,255,.06); border-radius:999px; padding:5px 11px; font-size:13px; font-weight:700; color:var(--ink); }
-  .chead{ font-size:13px; font-weight:800; color:var(--sub); padding:14px 16px 2px; }
-
-  /* cutoff (no lock) */
-  .cut{ position:relative; margin-top:6px; overflow:hidden; }
-  .cut .sk{ padding:10px 16px 0; filter:blur(4.5px); opacity:.5; }
-  .cut .skrow{ display:flex; gap:11px; padding:9px 0; align-items:flex-start; }
-  .cut .skav{ width:32px; height:32px; border-radius:50%; background:#3A3550; flex:0 0 32px; }
-  .cut .skbars{ flex:1; }
-  .cut .bar{ height:9px; border-radius:6px; margin-bottom:6px; background:#3A3550; }
-  .cut .bar.nm{ width:34%; background:#2A2636; height:8px; }
-  .cut .fade{ position:absolute; inset:0; background:linear-gradient(to bottom, rgba(11,14,42,0), rgba(11,14,42,.86) 55%, var(--fade)); }
-  .cut .pill{ position:absolute; left:50%; bottom:8px; transform:translateX(-50%); z-index:2;
-    background:var(--card); box-shadow:var(--pill-shadow); border-radius:999px; padding:7px 15px; font-size:13px; font-weight:700; color:var(--head); white-space:nowrap; }
-
-  .empty{ text-align:center; color:var(--sub); font-size:14px; padding:26px 24px 8px; line-height:1.6; }
-
-  /* fixed CTA */
-  .cta{ position:fixed; left:0; right:0; bottom:0; z-index:10; background:rgba(11,14,42,.92); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
-    padding:12px 16px calc(14px + env(safe-area-inset-bottom)); border-top:1px solid var(--line); }
-  .cta .wrapin{ max-width:430px; margin:0 auto; }
-  .cta a.main{ display:block; height:54px; line-height:54px; text-align:center; border-radius:16px;
-    background:var(--purple); color:var(--mintink); font-size:17px; font-weight:800; text-decoration:none; box-shadow:var(--cta-shadow); border-radius:999px; }
-  .cta a.main:active{ background:var(--purple-d); }
-  .cta .store{ text-align:center; font-size:13px; color:var(--sub); margin-top:10px; }
-  .cta .store a{ color:var(--purple); text-decoration:underline; font-weight:700; }
-  .cta .tag{ text-align:center; font-size:11px; color:var(--faint); margin-top:5px; }
-  .cta .lineNote{ text-align:center; font-size:11px; color:var(--faint); margin-top:6px; display:none; }
-
-  .state{ text-align:center; color:var(--sub); font-size:14px; padding:60px 24px; }
+/* 寸法と色はアプリの PostFeedCard・FeedHeader・CustomTabBar・SLTheme(sky_navy_only)と同じ値。アプリ側を変えたらここも直す。 */
+:root{color-scheme:dark;--mint:#7FE3CC;--ink:#fff;--sub:rgba(255,255,255,.75);--faint:rgba(255,255,255,.58);--card:#141C44;--pill:#100F35;--btnInk:#0D1436}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#060A1E;-webkit-text-size-adjust:100%}
+body{color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Hiragino Sans","Apple SD Gothic Neo","Noto Sans JP","Noto Sans KR",Roboto,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#0D1436,#0B1130 35%,#080D26 70%,#060A1E)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:2px;border-radius:12px}
+svg{display:block;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.w{max-width:560px;margin:0 auto;position:relative}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(#0D1436,#0C1233);border-bottom:1px solid rgba(255,255,255,.06);padding-top:env(safe-area-inset-top)}
+header .w{height:84px;display:flex;align-items:center;justify-content:space-between;padding:6px 16px 0}
+.rb{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center}
+.logo{position:absolute;left:50%;top:45px;transform:translate(-50%,-50%);font:800 24px/29px ui-rounded,"SF Pro Rounded","Hiragino Maru Gothic ProN",-apple-system,Roboto,sans-serif;text-shadow:0 2px 8px rgba(10,10,40,.35)}
+.logo img{position:absolute;left:50%;top:-26px;width:48px;transform:translateX(-50%)}
+main{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
+article{padding:24px 16px 40px;border-bottom:7px solid rgba(255,255,255,.06)}
+.row{display:flex;align-items:center;gap:10px;height:40px}
+.who{display:flex;align-items:center;gap:10px;min-width:0}
+.av{position:relative;flex:none;width:40px;height:40px}.av img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:block;background:#2a2470}
+.fl{position:absolute;right:-4px;bottom:-4px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #e6e6ea;display:grid;place-items:center;font-size:11px;line-height:1}
+.nm{font-size:15px;font-weight:700;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c36{width:36px;height:36px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:17px;line-height:1}
+.c36.m{background:var(--mint);color:var(--pill)}.c36+.c36{margin-left:-2px}
+.dots{margin-left:auto;width:34px;height:34px;flex:none;display:flex;gap:3.6px;align-items:center;justify-content:center}.dots i{width:3.6px;height:3.6px;border-radius:50%;background:var(--faint)}
+.tx{font-size:17.5px;line-height:28.2px;margin-top:11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.or{display:block;color:var(--mint);font-size:12.5px;font-weight:500;line-height:15px;margin-top:3px;padding:2px 0}
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:14px;width:100%;position:relative}
+.ph span{aspect-ratio:1;border-radius:8px;display:grid;place-items:center;color:rgba(255,255,255,.85);background:linear-gradient(140deg,#4b5a9e,#6f5f9f 55%,#a77a93)}
+.ph span:nth-child(2n){background:linear-gradient(210deg,#467f92,#4d5f9f 60%,#343f75)}
+.act{display:flex;gap:8px;align-items:center;margin-top:31px;height:44px}
+.act button{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600}
+.act .c36{height:36px;min-width:36px;background:rgba(255,255,255,.07)}
+.cms{margin-top:8px;display:block;width:100%;font-size:13.5px;line-height:20px;color:var(--ink)}.cms div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cms b{font-weight:600;margin-right:9px}.cms em{font-style:normal;font-size:13px;color:var(--sub)}
+/* 下のほかの投稿 = アプリの読み込み中と同じ形だけ(本物の投稿は 1 つも入れない) */
+.more{display:block;width:100%}.more i{display:block;background:rgba(255,255,255,.09);border-radius:9px;height:13px}.more .row i:first-child{width:40px;height:40px;border-radius:50%}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 12px calc(4px + max(8px,env(safe-area-inset-bottom)));pointer-events:none;background:linear-gradient(transparent,#060A1E 78%)}
+nav>*{pointer-events:auto}
+.open,.go{background:linear-gradient(#C4F5E6,#8EDCC6);color:var(--btnInk);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 5px 0 #3BAF93,0 10px 18px rgba(155,227,208,.3);font-family:ui-rounded,"SF Pro Rounded","Hiragino Sans",-apple-system,"Apple SD Gothic Neo",Roboto,sans-serif;font-weight:800;transition:transform .08s,box-shadow .08s}
+.open:active,.go:active{transform:translateY(4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 #3BAF93,0 5px 12px rgba(155,227,208,.3)}
+.open{display:block;width:max-content;margin:0 auto 17px;font-size:15.5px;line-height:20px;border-radius:99px;padding:12px 28px}
+.bar{max-width:416px;margin:0 auto;background:var(--card);border:1px solid rgba(255,255,255,.12);border-radius:99px;display:flex;gap:2px;padding:7px 9px}
+.bar button{flex:1 1 0;min-width:0;height:57px;border-radius:99px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:9.5px;font-weight:500;line-height:12px;color:rgba(255,255,255,.6);white-space:nowrap}
+.bar .on{background:#2c3768;box-shadow:inset 0 0 0 1px rgba(160,175,255,.4);color:#fff;font-weight:600}.bar svg{height:24px}
+.bg{position:fixed;inset:0;background:rgba(3,5,18,.62);z-index:9;display:flex;align-items:flex-end;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s}.bg.on{visibility:visible;opacity:1}
+.sh{background:var(--card);border-radius:28px 28px 0 0;padding:10px 22px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;margin:0 auto;text-align:center;transform:translateY(40px);transition:transform .28s cubic-bezier(.2,.9,.3,1)}.on .sh{transform:none}
+.sh{position:relative}.sh img{position:absolute;left:50%;bottom:100%;width:116px;height:150px;margin-bottom:-2px;transform:translateX(-50%);pointer-events:none}.sh h2{font-size:19px;line-height:1.45;margin-top:14px;text-wrap:balance}.sh p{text-wrap:balance;font-size:14px;line-height:1.6;color:var(--sub);margin:6px 0 20px}
+.go{display:block;width:100%;text-align:center;font-size:16.5px;line-height:20px;border-radius:99px;padding:16px;margin-bottom:9px}
+.st,.x{display:block;width:100%;text-align:center;font-size:14px;padding:13px}.st{color:var(--mint);text-decoration:none}.x{color:var(--faint);padding-top:4px}
+.state{text-align:center;color:var(--sub);font-size:15px;line-height:1.7;padding:90px 24px;white-space:pre-line}
+@media(prefers-reduced-motion:reduce){.bg,.sh{transition:none}}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="hd"><img src="appicon-poyo.png" alt="" /><b><span style="color:#7FE3CC">Shot</span>Lingua</b><span class="dom">shotlingua.app</span></div>
-    <div id="content"><div class="state">読み込み中…</div></div>
-  </div>
-  <div class="cta" id="cta" style="display:none">
-    <div class="wrapin">
-      <a class="main" id="openApp" href="#">アプリで続きを見る</a>
-      <div class="store">アプリが無い方は <a id="storeLink" href="https://apps.apple.com/app/id6760792510">App Storeへ</a></div>
-      <div class="tag">言葉が違っても、世界中の人と友達になれる</div>
-      <div class="lineNote" id="lineNote">うまく開けない時は、右上の「…」から「外部ブラウザで開く」を選んでください。</div>
-    </div>
-  </div>
-
+<header><div class="w"><button class="rb" data-k="post" id="bPlus"><svg width="20" height="20" viewBox="0 0 20 20" stroke-width="2.6"><path d="M10 1.8v16.4M1.8 10h16.4"/></svg></button>
+<div class="logo">ShotLingua<img src="share-peek.png" alt=""></div>
+<button class="rb" data-k="bell" id="bBell"><svg width="20" height="22" viewBox="0 0 20 22" stroke-width="2"><path d="M10 2a5.6 5.6 0 0 0-5.6 5.7c0 4.6-1.5 6.2-2.6 7.6-.5.7-.1 1.5.7 1.5h15c.8 0 1.2-.8.7-1.5-1.1-1.4-2.6-3-2.6-7.6A5.6 5.6 0 0 0 10 2zM7.4 19.4a2.7 2.7 0 0 0 5.2 0"/></svg></button></div></header>
+<main class="w" id="content"><div class="state" id="state"></div></main>
+<nav><button class="open" id="pill" data-k="open"></button><div class="bar" id="bar"></div></nav>
+<div class="bg" id="bg"><div class="sh" role="dialog" aria-modal="true" aria-labelledby="h"><img alt="" id="shImg"><h2 id="h"></h2><p id="p"></p><button class="go" id="go"></button><a class="st" id="st" href="https://apps.apple.com/app/id6760792510"></a><button class="x" id="x"></button></div></div>
 <script>
 (function(){
-  var API_KEY="AIzaSyAodG25aOXTOfwsn0X1RsgHliJ7u0TOhBo", PROJECT="shotlingua-12";
-  // 【うた 12/19 23:4x】App Store Connect で「外の共有リンクから来た人」を、アプリの中からストアを開いた人(ct=inapp_*)と分ける印。どのアプリの中で開いたかも付ける。
+  var API_KEY="AIzaSyAodG25aOXTOfwsn0X1RsgHliJ7u0TOhBo", PROJECT="shotlingua-12", FN="https://asia-northeast1-shotlingua-12.cloudfunctions.net/";
+  // App Store Connect で「外の共有リンクから来た人」を分ける印(前の版と同じ)。
   var STORE="https://apps.apple.com/app/id6760792510?pt=128672959&mt=8&ct=sharelink_"+(function(){var u=navigator.userAgent||"";return /Line\//i.test(u)?"line":/Instagram/i.test(u)?"instagram":/KAKAOTALK/i.test(u)?"kakao":/WhatsApp/i.test(u)?"whatsapp":/FBAN|FBAV/i.test(u)?"facebook":/Twitter/i.test(u)?"x":/TikTok|musical_ly/i.test(u)?"tiktok":/Discord/i.test(u)?"discord":/CriOS|Chrome/i.test(u)?"chrome":/Safari/i.test(u)?"safari":"other";})();
-  var PALETTE=["#F0A6B6","#8CC5E8","#C3B4F0","#F5D08A","#9BDCC6"];
-  var FLAGS={ja:"🇯🇵",ko:"🇰🇷",en:"🇺🇸",zh:"🇨🇳"};
-  var PERSON='<svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 6v2h18v-2c0-3.5-4-6-9-6z"/></svg>';
-  var content=document.getElementById("content");
+  var $=function(i){return document.getElementById(i)}, content=$("content"), appURL="shotlingua://", name="", last=null;
   var id=(new URLSearchParams(location.search).get("id")||"").trim();
-  if(!id){ content.innerHTML='<div class="state">リンクが正しくありません。</div>'; return; }
-  // 【2026-12-02】外への共有を測る: 開いた・アプリを開くを押した・ストアへ行った、の回数だけをサーバーに送る(名前・本文・IP は送らない)。
-  var LOG="https://asia-northeast1-shotlingua-12.cloudfunctions.net/shareOpen";
-  function logEv(ev){
-    try{
-      var u=LOG+"?id="+encodeURIComponent(id)+"&ev="+ev+"&lang="+encodeURIComponent((navigator.language||"").slice(0,8));
-      if(navigator.sendBeacon && navigator.sendBeacon(u)) return;
-      fetch(u,{method:"GET",mode:"cors",keepalive:true}).catch(function(){});
-    }catch(e){}
-  }
+  var nl=(navigator.language||"en").toLowerCase();
+  var L=/^zh-(tw|hk|mo|hant)/.test(nl)?"zh-Hant":nl.slice(0,2);
+  // 案内の板に出るポヨ(アプリの「引っぱって更新」と同じコマ)。開くたびに最初から動かす。動きを減らす設定の人には止まった絵。
+  var LIVE="share-poyo-live.webp",still=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches,blob=null,burl="";
+  if(!still)window.addEventListener("load",function(){fetch(LIVE).then(function(r){return r.blob()}).then(function(b){blob=b}).catch(function(){})});
+  function poyo(){var im=$("shImg");if(still){im.src="share-poyo-still.png";return}if(!blob){im.src=LIVE;return}if(burl)URL.revokeObjectURL(burl);burl=URL.createObjectURL(blob);im.src=burl}
+  var T={
+   ja:{orig:"原文を見る",tran:"翻訳を見る",open:"アプリで開く",go:"アプリで続きを見る",st:"アプリが無い方は App Store へ",x:"とじる",p:"言葉が違っても、アプリが訳してくれるから話せるよ。",load:"読み込み中…",bad:"リンクが正しくありません。",none:"この投稿は見つかりませんでした。\nアプリで探してみてください。",all:"コメント {n} 件をすべて見る",user:"ユーザー",
+    k:{open:"続きはアプリで見られるよ",profile:"{n} さんのプロフィールは\nアプリで見られるよ",wave:"{n} さんに\nアプリであいさつしよう",talk:"{n} さんに\nアプリで話しかけよう",photo:"写真はアプリで見られるよ",like:"いいねはアプリで送れるよ",comment:"コメントはアプリで\n読んだり書いたりできるよ",share:"共有はアプリからできるよ",more:"ほかの投稿も\nアプリで見られるよ",post:"投稿はアプリからできるよ",bell:"お知らせはアプリで見られるよ",poyo:"ポヨはアプリで待ってるよ",chat:"チャットはアプリでできるよ",meet:"言語パートナーは\nアプリで見つかるよ",me:"プロフィールはアプリで作れるよ"},tabs:["Poyo","チャット","言語パートナー","投稿","プロフィール"]},
+   ko:{orig:"원문 보기",tran:"번역 보기",open:"앱에서 열기",go:"앱에서 계속 보기",st:"앱이 없다면 App Store로",x:"닫기",p:"언어가 달라도 앱이 번역해 주니까 이야기할 수 있어요.",load:"불러오는 중…",bad:"링크가 올바르지 않아요.",none:"게시물을 찾을 수 없어요.\n앱에서 찾아보세요.",all:"댓글 {n}개 모두 보기",user:"사용자",
+    k:{open:"이어지는 내용은 앱에서 볼 수 있어요",profile:"{n} 님의 프로필은\n앱에서 볼 수 있어요",wave:"{n} 님에게\n앱에서 인사해 보세요",talk:"{n} 님에게\n앱에서 말을 걸어 보세요",photo:"사진은 앱에서 볼 수 있어요",like:"좋아요는 앱에서 보낼 수 있어요",comment:"댓글은 앱에서\n읽고 쓸 수 있어요",share:"공유는 앱에서 할 수 있어요",more:"다른 게시물도\n앱에서 볼 수 있어요",post:"게시물은 앱에서 올릴 수 있어요",bell:"알림은 앱에서 볼 수 있어요",poyo:"Poyo가 앱에서 기다리고 있어요",chat:"채팅은 앱에서 할 수 있어요",meet:"언어 파트너는\n앱에서 찾을 수 있어요",me:"프로필은 앱에서 만들 수 있어요"},tabs:["Poyo","채팅","언어 파트너","게시물","프로필"]},
+   en:{orig:"See original",tran:"See translation",open:"Open in app",go:"Continue in the app",st:"Don't have it? Get it on the App Store",x:"Close",p:"Different languages? The app translates, so you can just talk.",load:"Loading…",bad:"This link isn't valid.",none:"This post couldn't be found.\nTry looking in the app.",all:"View all {n} comments",user:"User",
+    k:{open:"See the rest in the app",profile:"See {n}'s profile\nin the app",wave:"Say hi to {n}\nin the app",talk:"Talk to {n}\nin the app",photo:"See the photos in the app",like:"Send a like in the app",comment:"Read and write comments\nin the app",share:"Share from the app",more:"See more posts\nin the app",post:"Post from the app",bell:"See notifications in the app",poyo:"Poyo is waiting in the app",chat:"Chat in the app",meet:"Find language partners\nin the app",me:"Make your profile in the app"},tabs:["Poyo","Chat","Partners","Posts","Profile"]},
+   zh:{orig:"查看原文",tran:"查看翻译",open:"在 App 中打开",go:"在 App 中继续查看",st:"还没有 App？前往 App Store",x:"关闭",p:"语言不同也没关系，App 会帮你翻译。",load:"加载中…",bad:"链接无效。",none:"找不到这条帖子。\n请在 App 中查找。",all:"查看全部 {n} 条评论",user:"用户",
+    k:{open:"在 App 中查看更多",profile:"在 App 中查看\n{n} 的个人资料",wave:"在 App 中\n和 {n} 打个招呼",talk:"在 App 中\n和 {n} 聊聊",photo:"在 App 中查看照片",like:"在 App 中点赞",comment:"在 App 中\n查看和发表评论",share:"在 App 中分享",more:"在 App 中\n查看更多帖子",post:"在 App 中发帖",bell:"在 App 中查看通知",poyo:"Poyo 在 App 里等你",chat:"在 App 中聊天",meet:"在 App 中\n寻找语言伙伴",me:"在 App 中创建个人资料"},tabs:["Poyo","聊天","语言伙伴","帖子","个人资料"]},
+   "zh-Hant":{orig:"查看原文",tran:"查看翻譯",open:"在 App 中開啟",go:"在 App 中繼續查看",st:"還沒有 App？前往 App Store",x:"關閉",p:"語言不同也沒關係，App 會幫你翻譯。",load:"載入中…",bad:"連結無效。",none:"找不到這則貼文。\n請在 App 中尋找。",all:"查看全部 {n} 則留言",user:"使用者",
+    k:{open:"在 App 中查看更多",profile:"在 App 中查看\n{n} 的個人檔案",wave:"在 App 中\n和 {n} 打個招呼",talk:"在 App 中\n和 {n} 聊聊",photo:"在 App 中查看照片",like:"在 App 中按讚",comment:"在 App 中\n查看和留言",share:"在 App 中分享",more:"在 App 中\n查看更多貼文",post:"在 App 中發文",bell:"在 App 中查看通知",poyo:"Poyo 在 App 裡等你",chat:"在 App 中聊天",meet:"在 App 中\n尋找語言夥伴",me:"在 App 中建立個人檔案"},tabs:["Poyo","聊天","語言夥伴","貼文","個人檔案"]}};
+  var t=T[L]||T.en; document.documentElement.lang=T[L]?L:"en";
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  function fill(s,n){return s.split("{n}").join(n)}
+  function logEv(ev){try{var u=FN+"shareOpen?id="+encodeURIComponent(id)+"&ev="+ev+"&lang="+encodeURIComponent((navigator.language||"").slice(0,8));
+    if(navigator.sendBeacon&&navigator.sendBeacon(u))return;fetch(u,{mode:"cors",keepalive:true}).catch(function(){})}catch(e){}}
+  var I={
+   heart:'<svg width="26" height="23" viewBox="0 0 26 23" stroke-width="1.9"><path d="M13 21.4C6.6 17.3 1.6 13 1.6 7.9c0-3.7 2.6-6.3 5.9-6.3 2.4 0 4.4 1.3 5.5 3.4 1.1-2.1 3.1-3.4 5.5-3.4 3.3 0 5.9 2.6 5.9 6.3 0 5.1-5 9.4-11.4 13.5z"/></svg>',
+   bubble:'<svg width="26" height="24" viewBox="0 0 26 24" stroke-width="1.9"><path d="M5.6 1.6h14.8c2.6 0 4 1.4 4 4v8.6c0 2.6-1.4 4-4 4h-.9v3.6c0 .6-.6.8-1 .4l-4.2-4H5.6c-2.6 0-4-1.4-4-4V5.6c0-2.6 1.4-4 4-4z"/></svg>',
+   plane:'<svg width="17" height="17" viewBox="0 0 17 17" stroke-width="1.4"><path d="M15.8 1.2 1.4 6.9c-.4.2-.4.6 0 .8l5.7 2.2 2.6 5.7c.2.4.6.4.8 0zM15.6 1.4 7.2 9.8"/></svg>',
+   talk:'<svg width="17" height="16" viewBox="0 0 17 16" style="fill:currentColor;stroke:none"><path d="M3.6.6h9.8c2 0 3 1 3 3v5.6c0 2-1 3-3 3H7.6l-3 2.9c-.4.3-.9.1-.9-.4v-2.5h-.1c-2 0-3-1-3-3V3.6c0-2 1-3 3-3z"/></svg>'};
+  var tabI=['<svg width="24" height="24" viewBox="0 0 24 24" stroke-width="1.8"><ellipse cx="12" cy="14.4" rx="9.1" ry="8.2"/><path d="M8.2 7.7 5.8 2.4M15.8 7.7l2.4-5.3"/><g style="fill:currentColor;stroke:none"><circle cx="5.8" cy="2.4" r="1.8"/><circle cx="18.2" cy="2.4" r="1.8"/><ellipse cx="8.6" cy="14.9" rx="2" ry="2.9"/><ellipse cx="15.4" cy="14.9" rx="2" ry="2.9"/></g></svg>',
+   '<svg width="24" height="22" viewBox="0 0 24 22" stroke-width="1.5"><path d="M12 1.6c5.9 0 10.4 3.8 10.4 8.7S17.900 19 12 19c-1.200 0-2.400-.2-3.500-.5-1.300 1-3.200 1.700-5 1.700-.5 0-.7-.5-.4-.9.7-.8 1.100-1.900 1.100-3C2.500 14.700 1.600 12.600 1.600 10.300 1.600 5.400 6.100 1.600 12 1.600z"/></svg>',
+   '<svg width="30" height="20" viewBox="0 0 30 20" stroke-width="1.5"><ellipse cx="19.500" cy="5.700" rx="3.800" ry="4.300"/><path d="M12 18.600c-.7 0-1-.5-.8-1.200.9-2.900 4.300-5 8.300-5s7.400 2.100 8.300 5c.2.7-.1 1.200-.8 1.200z"/><ellipse cx="8.700" cy="6.600" rx="3.100" ry="3.600"/><path d="M8.400 18.600H2c-.7 0-1-.5-.8-1.100.8-2.500 3.800-4.400 7.300-4.400 1 0 2 .2 2.900.5"/></svg>',
+   '<svg width="24" height="24" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><rect x="1.200" y="7.200" width="21.600" height="16.300" rx="3.400"/><rect x="3" y="3.800" width="18" height="1.900" rx=".95"/><rect x="5.200" y=".6" width="13.600" height="1.700" rx=".85"/></svg>',
+   '<svg width="20" height="21" viewBox="0 0 20 21" stroke-width="1.500"><ellipse cx="10" cy="5.800" rx="4" ry="4.600"/><path d="M2.200 19.600c-.8 0-1.100-.5-.9-1.200.9-3 4.400-5.200 8.700-5.200s7.800 2.200 8.700 5.200c.2.700-.1 1.200-.9 1.200z"/></svg>'];
+  $("pill").textContent=t.open;$("go").textContent=t.go;$("st").textContent=t.st;$("x").textContent=t.x;$("p").textContent=t.p;$("state").textContent=t.load;
+  $("bPlus").setAttribute("aria-label",fill(t.k.post,""));$("bBell").setAttribute("aria-label",t.k.bell);
+  $("bar").innerHTML=["poyo","chat","meet","more","me"].map(function(k,i){return '<button data-k="'+k+'"'+(i===3?' class="on"':'')+'>'+tabI[i]+'<span>'+esc(t.tabs[i])+'</span></button>'}).join("");
+  $("st").href=STORE;$("st").onclick=function(){logEv("store_tap")};
+  // アプリに関わる所はどこを押しても、下からアプリの案内を出す。
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-k]");if(!b)return;last=b;var k=b.dataset.k;
+    $("h").textContent=fill(t.k[k]||t.k.open,name||t.user).replace("\n",L==="ja"||/^zh/.test(L)?"":" ");poyo();$("bg").classList.add("on");$("go").focus({preventScroll:true})});
+  function close(){$("bg").classList.remove("on");if(last)last.focus({preventScroll:true})}
+  $("x").onclick=close;$("bg").addEventListener("click",function(e){if(e.target===this)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+  $("go").onclick=function(){logEv("app_tap");var s=Date.now(),tm=setTimeout(function(){if(Date.now()-s<1600&&!document.hidden){logEv("store_fallback");location.href=STORE}},1200);
+    window.addEventListener("pagehide",function(){clearTimeout(tm)});document.addEventListener("visibilitychange",function(){if(document.hidden)clearTimeout(tm)});location.href=appURL};
+  if(!id){$("state").textContent=t.bad;return}
   logEv("open");
-
+  var face=null,extra=null,doc=null;
+  function unwrap(v){if(v==null)return null;if("stringValue" in v)return v.stringValue;if("integerValue" in v)return parseInt(v.integerValue,10);if("doubleValue" in v)return v.doubleValue;if("booleanValue" in v)return v.booleanValue;
+    if("arrayValue" in v)return(v.arrayValue.values||[]).map(unwrap);if("mapValue" in v){var o={},f=v.mapValue.fields||{};for(var k in f)o[k]=unwrap(f[k]);return o}return null}
+  function flag(c){c=String(c||"").toUpperCase();return /^[A-Z]{2}$/.test(c)?String.fromCodePoint(0x1F1E6+c.charCodeAt(0)-65,0x1F1E6+c.charCodeAt(1)-65):""}
   fetch("https://firestore.googleapis.com/v1/projects/"+PROJECT+"/databases/(default)/documents/shares/"+encodeURIComponent(id)+"?key="+API_KEY)
-    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(doc){ render(unwrap({mapValue:{fields:doc.fields}})); })
-    .catch(function(){
-      content.innerHTML='<div class="state">この投稿は見つかりませんでした。<br>アプリで探してみてください。</div>';
-      showCTA("shotlingua://");
-    });
-
-  function unwrap(v){
-    if(v==null) return null;
-    if("stringValue" in v) return v.stringValue;
-    if("integerValue" in v) return parseInt(v.integerValue,10);
-    if("doubleValue" in v) return v.doubleValue;
-    if("booleanValue" in v) return v.booleanValue;
-    if("arrayValue" in v) return (v.arrayValue.values||[]).map(unwrap);
-    if("mapValue" in v){ var o={},f=v.mapValue.fields||{}; for(var k in f) o[k]=unwrap(f[k]); return o; }
-    return null;
-  }
-  function countryFlag(c){ c=String(c||"").toUpperCase(); if(!/^[A-Z]{2}$/.test(c)) return "";
-    return String.fromCodePoint(0x1F1E6+c.charCodeAt(0)-65, 0x1F1E6+c.charCodeAt(1)-65); }
-  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-  function hue(s){ var h=0; s=String(s||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return PALETTE[h%PALETTE.length]; }
-  function ago(ms){ if(!ms) return ""; var s=(Date.now()-ms)/1000;
-    if(s<60) return "たった今"; if(s<3600) return Math.floor(s/60)+"分前";
-    if(s<86400) return Math.floor(s/3600)+"時間前"; if(s<604800) return Math.floor(s/86400)+"日前";
-    return Math.floor(s/604800)+"週間前"; }
-
-  // 賑わい行の重ねアバター(ハッシュ色のダミー円)。
-  function avstack(n, size){
-    n=Math.max(0,n); var show=Math.min(4,n), h='<div class="avstack">';
-    for(var i=0;i<show;i++) h+='<div class="d" style="width:'+size+'px;height:'+size+'px;margin-left:'+(i?-9:0)+'px;background:'+PALETTE[i%PALETTE.length]+'"></div>';
-    if(n>4) h+='<span class="plus" style="width:'+size+'px;height:'+size+'px">+'+(n-4)+'</span>';
-    return h+'</div>';
-  }
-  function cutoff(remaining, unit, h){
-    if(remaining<=0) return "";
-    return '<div class="cut" style="height:'+h+'px">'+
-      '<div class="sk">'+skRow()+skRow()+'</div>'+
-      '<div class="fade"></div>'+
-      '<div class="pill">この先に '+remaining+'件 の'+unit+'</div></div>';
-  }
-  function skRow(){ return '<div class="skrow"><div class="skav"></div><div class="skbars">'+
-    '<div class="bar nm"></div><div class="bar" style="width:'+(70+Math.round(20*Math.random()))+'%"></div>'+
-    '<div class="bar" style="width:'+(40+Math.round(30*Math.random()))+'%"></div></div></div>'; }
-
-  function msgHTML(m){
-    var media = m.hasMedia ? '<div class="media">📷 写真・動画つき</div>' : "";
-    return '<div class="msg"><div class="av" style="background:'+hue(m.label)+'">'+esc((m.label||"？").replace(/[^0-9]/g,"")||"匿").slice(-2)+'</div>'+
-      '<div class="bd"><div class="nm"><span class="n">'+esc(m.label||"匿名")+'</span>'+
-      (m.op?'<span class="op">質問者</span>':'')+ (m.timeMs?'<span class="tm">'+ago(m.timeMs)+'</span>':'') +'</div>'+
-      (m.text?'<div class="tx">'+esc(m.text)+'</div>':'')+media+'</div></div>';
-  }
-
-  function render(d){ if(d.type==="post"){ renderPost(d); } else { renderRoom(d); } }
-
-  function renderRoom(d){
-    var msgs=d.messages||[], people=d.peopleCount||0, total=d.totalComments||0;
-    var replies=Math.max(0, msgs.length-1);       // OP を除いた表示コメント数
-    var remaining=Math.max(0, total - replies);
-    var hot = total>=5;
-
-    var cover='<div class="cover"'+(d.roomImageURL?' style="background-image:'+"url('"+esc(d.roomImageURL)+"')"+'"':'')+'>'+
-      '<div class="meta"><div class="chiprow"><span class="rchip"># '+esc(d.roomName||"相談")+'</span>'+
-      (hot?'<span class="hot">🔥 話題</span>':'')+'</div></div></div>';
-
-    var buzz = people>1 ? '<div class="buzz" style="padding:14px 16px 12px">'+avstack(people,26)+
-      '<span class="t">'+people+'人が話している'+(people>3?' 🔥':'')+'</span></div>' : '<div style="height:8px"></div>';
-
-    var body='<div class="msgs">'; msgs.forEach(function(m){ body+=msgHTML(m); }); body+='</div>';
-
-    var tail;
-    if(replies===0 && total===0){
-      tail='<div class="empty">まだ会話がありません。<br>最初の一言をアプリで。</div>';
-    } else {
-      tail=cutoff(remaining,"返信",112);
-    }
-    content.innerHTML=cover+buzz+body+tail;
-    showCTA(d.deepLink||"shotlingua://");
-  }
-
-  function renderPost(d){
-    // みんなの投稿は公開コンテンツ → モザイク(ブラー途切れ)なしで丸ごと見せる。
-    var rc=d.reactionCount||0, reactions=d.reactions||[], comments=d.comments||[];
-    var cc=d.commentCount||0;
-    // 旗は投稿した人の国(無ければ出さない)。言語から決めると英語の人が全員 🇺🇸 になっていた。
-    var flag=countryFlag(d.authorCountry);
-
-    var buzz = rc>0 ? '<div class="buzz" style="padding:16px 16px 0">'+avstack(rc,24)+
-      '<span class="t">'+rc+'人がリアクションした'+(rc>3?' 🔥':'')+'</span></div>' : '';
-
-    // 【2026-11-23 うた「LINE で送ると その人の写真が見れちゃう」】アプリの外では顔(アイコン)も写真も出さない。
-    var face = PERSON;
-    var uname = (d.authorLabel||"").charAt(0)==="@" ? d.authorLabel : "";
-    var title = d.authorName || d.authorLabel || "ユーザー";
-    var author='<div class="pauthor" style="margin-top:'+(rc>0?14:18)+'px"><div class="av40">'+face+'</div>'+
-      '<div><div class="pname">'+esc(title)+(flag?' <span style="font-size:16px">'+flag+'</span>':'')+'</div>'+
-      (uname && uname!==("@"+title) && uname!==title ? '<div class="puser">'+esc(uname)+'</div>' : '')+
-      '<div class="pmeta"><span>'+ago(d.createdAtMs)+'</span></div></div></div>';
-
-    var text=d.text?'<div class="ptext">'+esc(d.text)+'</div>':'';
-    // 写真は URL を読まず、枚数だけ伝えて「アプリで見る」へ(写真の URL をページに載せない)。
-    var nimg=d.imageCount||((d.imageURLs&&d.imageURLs.length)?d.imageURLs.length:(d.imageURL?1:0));
-    var img = nimg ? '<div class="plock">📷 写真'+(nimg>1?' '+nimg+'枚':'')+'は アプリで見られます</div>' : '';
-    var rx=reactions.length?'<div class="rx">'+reactions.map(function(r){return '<span class="p">'+esc(r.emoji)+' '+(r.count||0)+'</span>';}).join('')+'</div>':'';
-
-    var cbody='';
-    if(cc>0){
-      cbody+='<div class="chead">コメント '+cc+'件</div><div class="msgs">';
-      comments.forEach(function(c){ cbody+='<div class="msg"><div class="av" style="background:'+hue(c.label)+';font-size:12px">'+PERSON.replace('20 20','24 24')+'</div><div class="bd"><div class="nm"><span class="n">'+esc(c.label||"ユーザー")+'</span></div><div class="tx">'+esc(c.text)+'</div></div></div>'; });
-      cbody+='</div>';
-    }
-    // モザイクなし: 途切れゾーンは付けない。丸ごと表示 + 下部CTA。
-    content.innerHTML=buzz+author+text+img+rx+cbody;
-    showCTA(d.deepLink||"shotlingua://");
-  }
-
-  function showCTA(appURL){
-    var cta=document.getElementById("cta"); cta.style.display="block";
-    var ua=navigator.userAgent||"", inApp=/Instagram|FBAN|FBAV|Line\//i.test(ua);
-    if(inApp) document.getElementById("lineNote").style.display="block";
-    var open=document.getElementById("openApp");
-    var sl=document.getElementById("storeLink"); if(sl) sl.setAttribute("href",STORE); if(sl) sl.addEventListener("click",function(){ logEv("store_tap"); });
-    open.addEventListener("click",function(e){ e.preventDefault();
-      logEv("app_tap");
-      var start=Date.now();
-      var t=setTimeout(function(){ if(Date.now()-start<1600){ logEv("store_fallback"); location.href=STORE; } },1200);
-      window.location.href=appURL;
-      window.addEventListener("pagehide",function(){ clearTimeout(t); });
-    });
+    .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){doc=unwrap({mapValue:{fields:d.fields}});render()})
+    .catch(function(){content.innerHTML='<div class="state"></div>';content.firstChild.textContent=t.none});
+  // 顔(18 歳以上の人だけ)と訳した文。来なくても上の表示はそのまま。
+  fetch(FN+"shareView?id="+encodeURIComponent(id)+"&lang="+encodeURIComponent(L)).then(function(r){return r.ok?r.json():null}).then(function(j){extra=j;if(doc)render()}).catch(function(){});
+  var showOrig=false;
+  function render(){
+    if(!doc)return;
+    if(doc.type!=="post"){doc={type:"post",text:(doc.messages&&doc.messages[0]&&doc.messages[0].text)||doc.roomName||"",authorName:doc.roomName||"",commentCount:doc.totalComments||0,deepLink:doc.deepLink}}
+    var label=String(doc.authorLabel||"");name=doc.authorName||label||t.user;
+    var dl=String(doc.deepLink||"");appURL=/^shotlingua:\/\//.test(dl)?dl:"shotlingua://";
+    var f=flag(doc.authorCountry),tr=extra&&extra.text&&extra.text!==doc.text?extra.text:"",text=(tr&&!showOrig?tr:doc.text||"").replace(/\uFFFC/g,"").trim();
+    var n=Math.min(9,Number(doc.imageCount)||0),likes=Number(doc.reactionCount)||0,cc=Number(doc.commentCount)||0,cs=(doc.comments||[]).slice(0,2);
+    var ph="";for(var i=0;i<n;i++)ph+='<span><svg width="24" height="21" viewBox="0 0 24 21" stroke-width="1.700"><rect x="1.200" y="1.200" width="21.600" height="18.600" rx="4"/><circle cx="8" cy="7.500" r="2"/><path d="m2 16.500 5.500-4.500 4 3 5-5 6 5.500"/></svg></span>';
+    content.innerHTML='<article><div class="row"><button class="who" data-k="profile"><span class="av"><img id="face" alt="" src="'+esc(extra&&extra.face?extra.face:"share-poyo.png")+'">'+(f?'<span class="fl">'+f+'</span>':'')+'</span><span class="nm">'+esc(name)+'</span></button>'+
+      '<button class="c36" data-k="wave" aria-label="'+esc(fill(t.k.wave,name))+'">👋</button><button class="c36 m" data-k="talk" aria-label="'+esc(fill(t.k.talk,name))+'">'+I.talk+'</button><button class="dots" data-k="open" aria-label="'+esc(t.open)+'"><i></i><i></i><i></i></button></div>'+
+      (text?'<div class="tx">'+esc(text)+'</div>':'')+(tr?'<button class="or" id="or">'+esc(showOrig?t.tran:t.orig)+'</button>':'')+
+      (n?'<button class="ph" data-k="photo" aria-label="'+esc(t.k.photo)+'">'+ph+'</button>':'')+
+      '<div class="act"><button data-k="like" aria-label="'+esc(t.k.like)+'">'+I.heart+(likes>0?'<span>'+likes+'</span>':'')+'</button><button data-k="comment" aria-label="'+esc(fill(t.k.comment,""))+'">'+I.bubble+(cc>0?'<span>'+cc+'</span>':'')+'</button><button class="c36" data-k="share" aria-label="'+esc(t.k.share)+'">'+I.plane+'</button></div>'+
+      (cs.length?'<button class="cms" data-k="comment">'+cs.map(function(c){return '<div><b>'+esc(c.label||t.user)+'</b>'+esc(c.text)+'</div>'}).join("")+(cc>cs.length?'<em>'+esc(fill(t.all,cc))+'</em>':'')+'</button>':'')+
+      '</article><button class="more" data-k="more" aria-label="'+esc(fill(t.k.more,""))+'">'+[[90,"92%","64%"],[120,"78%","40%"]].map(function(a){return '<article><div class="row"><i></i><i style="width:'+a[0]+'px"></i></div><i style="margin-top:18px;width:'+a[1]+'"></i><i style="margin-top:12px;width:'+a[2]+'"></i></article>'}).join("")+'</button>';
+    var im=$("face");if(im)im.onerror=function(){this.onerror=null;this.src="share-poyo.png"};
+    if($("or"))$("or").onclick=function(){showOrig=!showOrig;render()};
   }
 })();
 </script>
