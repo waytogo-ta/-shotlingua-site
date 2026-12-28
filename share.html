@@ -56,7 +56,8 @@ article{padding:24px 16px 40px;border-bottom:7px solid rgba(255,255,255,.06)}
 .act button{min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:600}
 .act .c36{height:36px;min-width:36px;background:rgba(255,255,255,.07)}
 .cms{margin-top:8px;display:block;width:100%;font-size:13.5px;line-height:20px;color:var(--ink)}.cms div{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cms b{font-weight:600;margin-right:9px}.cms em{font-style:normal;font-size:13px;color:var(--sub)}
-/* 下のほかの投稿 = アプリの読み込み中と同じ形だけ(本物の投稿は 1 つも入れない) */
+.hid{display:block;height:15px;border-radius:8px;background:linear-gradient(90deg,#8D95C4,#6E77AE,#9AA2CE);filter:blur(4px);opacity:.75}.oth .av img{filter:blur(2px)}.fade{filter:blur(6px);opacity:.8;user-select:none;-webkit-user-select:none}.rest{display:block;margin:10px 0 0;padding:0;font-size:15px;font-weight:700;color:var(--mint)}
+/* 下のほかの投稿 = アプリの読み込み中と同じ形だけ(本物の投稿は入れない) */
 .more{display:block;width:100%}.more i{display:block;background:rgba(255,255,255,.09);border-radius:9px;height:13px}.more .row i:first-child{width:40px;height:40px;border-radius:50%}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:6;padding:0 12px calc(4px + max(8px,env(safe-area-inset-bottom)));pointer-events:none;background:linear-gradient(transparent,#060A1E 78%)}
 nav>*{pointer-events:auto}
@@ -96,15 +97,15 @@ nav>*{pointer-events:auto}
   if(!still)window.addEventListener("load",function(){fetch(LIVE).then(function(r){return r.blob()}).then(function(b){blob=b}).catch(function(){})});
   function poyo(){var im=$("shImg");if(still){im.src="share-poyo-still.png";return}if(!blob){im.src=LIVE;return}if(burl)URL.revokeObjectURL(burl);burl=URL.createObjectURL(blob);im.src=burl}
   var T={
-   ja:{orig:"原文を見る",tran:"翻訳を見る",open:"アプリで開く",go:"アプリで続きを見る",st:"アプリが無い方は App Store へ",x:"とじる",p:"言葉が違っても、アプリが訳してくれるから話せるよ。",load:"読み込み中…",bad:"リンクが正しくありません。",none:"この投稿は見つかりませんでした。\nアプリで探してみてください。",all:"コメント {n} 件をすべて見る",user:"ユーザー",
+   ja:{dummy:"そのあと一緒に話してみたら思ったより楽しくて、また明日も話そうねって",orig:"原文を見る",tran:"翻訳を見る",open:"アプリで開く",go:"アプリで続きを見る",st:"アプリが無い方は App Store へ",x:"とじる",p:"言葉が違っても、アプリが訳してくれるから話せるよ。",load:"読み込み中…",bad:"リンクが正しくありません。",none:"この投稿は見つかりませんでした。\nアプリで探してみてください。",all:"コメント {n} 件をすべて見る",user:"ユーザー",
     k:{open:"続きはアプリで見られるよ",profile:"{n} さんのプロフィールは\nアプリで見られるよ",wave:"{n} さんに\nアプリであいさつしよう",talk:"{n} さんに\nアプリで話しかけよう",photo:"写真はアプリで見られるよ",like:"いいねはアプリで送れるよ",comment:"コメントはアプリで\n読んだり書いたりできるよ",share:"共有はアプリからできるよ",more:"ほかの投稿も\nアプリで見られるよ",post:"投稿はアプリからできるよ",bell:"お知らせはアプリで見られるよ",poyo:"ポヨはアプリで待ってるよ",chat:"チャットはアプリでできるよ",meet:"言語パートナーは\nアプリで見つかるよ",me:"プロフィールはアプリで作れるよ"},tabs:["Poyo","チャット","言語パートナー","投稿","プロフィール"]},
-   ko:{orig:"원문 보기",tran:"번역 보기",open:"앱에서 열기",go:"앱에서 계속 보기",st:"앱이 없다면 App Store로",x:"닫기",p:"언어가 달라도 앱이 번역해 주니까 이야기할 수 있어요.",load:"불러오는 중…",bad:"링크가 올바르지 않아요.",none:"게시물을 찾을 수 없어요.\n앱에서 찾아보세요.",all:"댓글 {n}개 모두 보기",user:"사용자",
+   ko:{dummy:"그래서 같이 이야기해 봤는데 생각보다 재밌어서 내일 또 얘기하자고",orig:"원문 보기",tran:"번역 보기",open:"앱에서 열기",go:"앱에서 계속 보기",st:"앱이 없다면 App Store로",x:"닫기",p:"언어가 달라도 앱이 번역해 주니까 이야기할 수 있어요.",load:"불러오는 중…",bad:"링크가 올바르지 않아요.",none:"게시물을 찾을 수 없어요.\n앱에서 찾아보세요.",all:"댓글 {n}개 모두 보기",user:"사용자",
     k:{open:"이어지는 내용은 앱에서 볼 수 있어요",profile:"{n} 님의 프로필은\n앱에서 볼 수 있어요",wave:"{n} 님에게\n앱에서 인사해 보세요",talk:"{n} 님에게\n앱에서 말을 걸어 보세요",photo:"사진은 앱에서 볼 수 있어요",like:"좋아요는 앱에서 보낼 수 있어요",comment:"댓글은 앱에서\n읽고 쓸 수 있어요",share:"공유는 앱에서 할 수 있어요",more:"다른 게시물도\n앱에서 볼 수 있어요",post:"게시물은 앱에서 올릴 수 있어요",bell:"알림은 앱에서 볼 수 있어요",poyo:"Poyo가 앱에서 기다리고 있어요",chat:"채팅은 앱에서 할 수 있어요",meet:"언어 파트너는\n앱에서 찾을 수 있어요",me:"프로필은 앱에서 만들 수 있어요"},tabs:["Poyo","채팅","언어 파트너","게시물","프로필"]},
-   en:{orig:"See original",tran:"See translation",open:"Open in app",go:"Continue in the app",st:"Don't have it? Get it on the App Store",x:"Close",p:"Different languages? The app translates, so you can just talk.",load:"Loading…",bad:"This link isn't valid.",none:"This post couldn't be found.\nTry looking in the app.",all:"View all {n} comments",user:"User",
+   en:{dummy:"and then we talked for a while and it was so much fun that we",orig:"See original",tran:"See translation",open:"Open in app",go:"Continue in the app",st:"Don't have it? Get it on the App Store",x:"Close",p:"Different languages? The app translates, so you can just talk.",load:"Loading…",bad:"This link isn't valid.",none:"This post couldn't be found.\nTry looking in the app.",all:"View all {n} comments",user:"User",
     k:{open:"See the rest in the app",profile:"See {n}'s profile\nin the app",wave:"Say hi to {n}\nin the app",talk:"Talk to {n}\nin the app",photo:"See the photos in the app",like:"Send a like in the app",comment:"Read and write comments\nin the app",share:"Share from the app",more:"See more posts\nin the app",post:"Post from the app",bell:"See notifications in the app",poyo:"Poyo is waiting in the app",chat:"Chat in the app",meet:"Find language partners\nin the app",me:"Make your profile in the app"},tabs:["Poyo","Chat","Partners","Posts","Profile"]},
-   zh:{orig:"查看原文",tran:"查看翻译",open:"在 App 中打开",go:"在 App 中继续查看",st:"还没有 App？前往 App Store",x:"关闭",p:"语言不同也没关系，App 会帮你翻译。",load:"加载中…",bad:"链接无效。",none:"找不到这条帖子。\n请在 App 中查找。",all:"查看全部 {n} 条评论",user:"用户",
+   zh:{dummy:"后来我们一起聊了很久比想象中更开心所以约好明天再聊",orig:"查看原文",tran:"查看翻译",open:"在 App 中打开",go:"在 App 中继续查看",st:"还没有 App？前往 App Store",x:"关闭",p:"语言不同也没关系，App 会帮你翻译。",load:"加载中…",bad:"链接无效。",none:"找不到这条帖子。\n请在 App 中查找。",all:"查看全部 {n} 条评论",user:"用户",
     k:{open:"在 App 中查看更多",profile:"在 App 中查看\n{n} 的个人资料",wave:"在 App 中\n和 {n} 打个招呼",talk:"在 App 中\n和 {n} 聊聊",photo:"在 App 中查看照片",like:"在 App 中点赞",comment:"在 App 中\n查看和发表评论",share:"在 App 中分享",more:"在 App 中\n查看更多帖子",post:"在 App 中发帖",bell:"在 App 中查看通知",poyo:"Poyo 在 App 里等你",chat:"在 App 中聊天",meet:"在 App 中\n寻找语言伙伴",me:"在 App 中创建个人资料"},tabs:["Poyo","聊天","语言伙伴","帖子","个人资料"]},
-   "zh-Hant":{orig:"查看原文",tran:"查看翻譯",open:"在 App 中開啟",go:"在 App 中繼續查看",st:"還沒有 App？前往 App Store",x:"關閉",p:"語言不同也沒關係，App 會幫你翻譯。",load:"載入中…",bad:"連結無效。",none:"找不到這則貼文。\n請在 App 中尋找。",all:"查看全部 {n} 則留言",user:"使用者",
+   "zh-Hant":{dummy:"後來我們一起聊了很久比想像中更開心所以約好明天再聊",orig:"查看原文",tran:"查看翻譯",open:"在 App 中開啟",go:"在 App 中繼續查看",st:"還沒有 App？前往 App Store",x:"關閉",p:"語言不同也沒關係，App 會幫你翻譯。",load:"載入中…",bad:"連結無效。",none:"找不到這則貼文。\n請在 App 中尋找。",all:"查看全部 {n} 則留言",user:"使用者",
     k:{open:"在 App 中查看更多",profile:"在 App 中查看\n{n} 的個人檔案",wave:"在 App 中\n和 {n} 打個招呼",talk:"在 App 中\n和 {n} 聊聊",photo:"在 App 中查看照片",like:"在 App 中按讚",comment:"在 App 中\n查看和留言",share:"在 App 中分享",more:"在 App 中\n查看更多貼文",post:"在 App 中發文",bell:"在 App 中查看通知",poyo:"Poyo 在 App 裡等你",chat:"在 App 中聊天",meet:"在 App 中\n尋找語言夥伴",me:"在 App 中建立個人檔案"},tabs:["Poyo","聊天","語言夥伴","貼文","個人檔案"]}};
   var t=T[L]||T.en; document.documentElement.lang=T[L]?L:"en";
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -143,6 +144,17 @@ nav>*{pointer-events:auto}
     .catch(function(){content.innerHTML='<div class="state"></div>';content.firstChild.textContent=t.none});
   // 顔(18 歳以上の人だけ)と訳した文。来なくても上の表示はそのまま。
   fetch(FN+"shareView?id="+encodeURIComponent(id)+"&lang="+encodeURIComponent(L)).then(function(r){return r.ok?r.json():null}).then(function(j){extra=j;var u=j&&j.face;if(u){j.face=null;var im=new Image();im.onload=function(){j.face=u;var f=$("face");if(f)f.src=u};im.src=u}if(doc)render()}).catch(function(){});
+  // 下のほかの人の投稿(18 歳以上の人の公開の文だけ・顔はぼかした絵・最後の 1 人の文は途中まで)。人数はサーバーの設定(appConfig/sharePage.more)。0 なら今まで通り形だけ。
+  var others=[],gated=false;
+  fetch(FN+"shareView?kind=more&id="+encodeURIComponent(id)+"&lang="+encodeURIComponent(L)).then(function(r){return r.ok?r.json():null}).then(function(j){others=(j&&j.items||[]).slice(0,5);if(others.length&&doc)render()}).catch(function(){});
+  // 最後の人の「ぼけた続き」を見たら(無ければ人数の終わりで)、1 回だけ「続きはアプリで」を出す。
+  function gate(){if(gated||!others.length||scrollY<80)return;var r=content.querySelector(".rest"),m=r||content.querySelector(".more");if(m&&m.getBoundingClientRect().top<innerHeight*(r?.55:.72)){gated=true;logEv("gate");if(!$("bg").classList.contains("on"))m.click()}}
+  addEventListener("scroll",gate,{passive:true});
+  function pics(n){var h="";for(var i=0;i<n;i++)h+='<span><svg width="24" height="21" viewBox="0 0 24 21" stroke-width="1.700"><rect x="1.200" y="1.200" width="21.600" height="18.600" rx="4"/><circle cx="8" cy="7.500" r="2"/><path d="m2 16.500 5.500-4.500 4 3 5-5 6 5.500"/></svg></span>';return h}
+  function other(o,i){var f=flag(o.country),n=Math.min(4,Number(o.photos)||0);
+    return '<article class="oth"><div class="row"><button class="who" data-k="open" aria-label="'+esc(t.open)+'"><span class="av"><img alt="" src="'+(/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(o.face||"")?o.face:"share-poyo.png")+'">'+(f?'<span class="fl">'+f+'</span>':'')+'</span>'+(o.name?'<span class="nm">'+esc(o.name)+'</span>':'<i class="hid" style="width:'+[84,62,100,74,90][i]+'px"></i>')+'</button></div>'+
+      '<div class="tx">'+esc(o.text)+(o.cut?'<span class="fade" aria-hidden="true">'+esc(t.dummy)+'</span>':'')+'</div>'+(o.cut?'<button class="rest" data-k="open">'+esc(t.go)+'</button>':'')+(n?'<button class="ph" data-k="photo" aria-label="'+esc(t.k.photo)+'">'+pics(n)+'</button>':'')+
+      '<div class="act"><button data-k="like" aria-label="'+esc(t.k.like)+'">'+I.heart+(o.likes>0?'<span>'+Number(o.likes)+'</span>':'')+'</button><button data-k="comment" aria-label="'+esc(fill(t.k.comment,""))+'">'+I.bubble+(o.comments>0?'<span>'+Number(o.comments)+'</span>':'')+'</button></div></article>'}
   var showOrig=false;
   function render(){
     if(!doc)return;
@@ -158,7 +170,7 @@ nav>*{pointer-events:auto}
       (n?'<button class="ph" data-k="photo" aria-label="'+esc(t.k.photo)+'">'+ph+'</button>':'')+
       '<div class="act"><button data-k="like" aria-label="'+esc(t.k.like)+'">'+I.heart+(likes>0?'<span>'+likes+'</span>':'')+'</button><button data-k="comment" aria-label="'+esc(fill(t.k.comment,""))+'">'+I.bubble+(cc>0?'<span>'+cc+'</span>':'')+'</button><button class="c36" data-k="share" aria-label="'+esc(t.k.share)+'">'+I.plane+'</button></div>'+
       (cs.length?'<button class="cms" data-k="comment">'+cs.map(function(c){return '<div><b>'+esc(c.label||t.user)+'</b>'+esc(c.text)+'</div>'}).join("")+(cc>cs.length?'<em>'+esc(fill(t.all,cc))+'</em>':'')+'</button>':'')+
-      '</article><button class="more" data-k="more" aria-label="'+esc(fill(t.k.more,""))+'">'+[[90,"92%","64%"],[120,"78%","40%"]].map(function(a){return '<article><div class="row"><i></i><i style="width:'+a[0]+'px"></i></div><i style="margin-top:18px;width:'+a[1]+'"></i><i style="margin-top:12px;width:'+a[2]+'"></i></article>'}).join("")+'</button>';
+      '</article>'+others.map(other).join("")+'<button class="more" data-k="more" aria-label="'+esc(fill(t.k.more,""))+'">'+[[90,"92%","64%"],[120,"78%","40%"]].map(function(a){return '<article><div class="row"><i></i><i style="width:'+a[0]+'px"></i></div><i style="margin-top:18px;width:'+a[1]+'"></i><i style="margin-top:12px;width:'+a[2]+'"></i></article>'}).join("")+'</button>';
     var im=$("face");if(im)im.onerror=function(){this.onerror=null;this.src="share-poyo.png"};
     if($("or"))$("or").onclick=function(){showOrig=!showOrig;render()};
   }
