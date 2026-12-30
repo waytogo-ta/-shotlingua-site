@@ -20,6 +20,7 @@ const ORIGIN = "https://waytogo-ta.github.io/-shotlingua-site";
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/i/")) return shortInvite(url);
     const id = (url.searchParams.get("id") || "").trim();
 
     // カードの絵(og:image)。作るのに 1〜3 秒かかるので、ここで 10 分ためておく(SNS は数秒しか待たない)。
@@ -110,4 +111,26 @@ export default {
 function clip(s, n) {
   s = String(s || "").replace(/\s+/g, " ").trim();
   return s.length > n ? s.slice(0, n) + "…" : s;
+}
+
+// 【うた 2026-12-30】短い招待リンク shotlingua.app/i/8 文字。URL は短いまま、中身は invite.html を返す。
+//  だれの招待か(id・ID・名前)を Cloud Functions inviteLinkView から読み、window.__inv に入れる。読めない時も、名前なしの招待ページとして開く。
+//  ここでは数えない(数えるのはページの中の inviteOpen だけ = リンクの見本を作る機械は数に入らない)。
+const INVITE_VIEW = "https://asia-northeast1-shotlingua-12.cloudfunctions.net/inviteLinkView";
+async function shortInvite(url) {
+  const k = url.pathname.slice(3).replace(/\/$/, "");
+  const page = await fetch(ORIGIN + "/invite.html", { cf: { cacheTtl: 60, cacheEverything: true } });
+  if (!/^[A-HJ-NP-Za-km-z2-9]{8}$/.test(k) || !page.ok) return Response.redirect("https://shotlingua.app/", 302);
+  let inv = { k };
+  try {
+    const r = await fetch(`${INVITE_VIEW}?k=${k}`, { signal: AbortSignal.timeout(4000) });
+    if (r.ok) { const j = await r.json(); if (j && j.ok) inv = { k, id: String(j.id || ""), u: String(j.u || ""), n: String(j.n || "") }; }
+  } catch (_) {}
+  // 名前に </script> などが入っていても、ページの命令にならない形にする。
+  const json = JSON.stringify(inv).replace(/[<>&\u2028\u2029]/g, (c) => "\\u" + c.charCodeAt(0).toString(16).padStart(4, "0"));
+  const out = new HTMLRewriter()
+    .on("head", { element(e) { e.prepend(`<script>window.__inv=${json}</script>`, { html: true }); } })
+    .transform(page);
+  const res = new Response(out.body, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "Referrer-Policy": "strict-origin-when-cross-origin", "X-Robots-Tag": "noindex" } });
+  return res;
 }

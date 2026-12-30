@@ -6,5 +6,6 @@ compatibility_date = "2024-11-01"
 # 他のパス(index.html 等)は Worker を通らず GitHub Pages のまま。
 # 末尾 * が無いと `?id=...` 付きURLにマッチしない。ワイルドカードでクエリ付きも拾う。
 routes = [
-  { pattern = "shotlingua.app/share.html*", zone_name = "shotlingua.app" }
+  { pattern = "shotlingua.app/share.html*", zone_name = "shotlingua.app" },
+  { pattern = "shotlingua.app/i/*", zone_name = "shotlingua.app" }
 ]
